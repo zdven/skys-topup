@@ -73,7 +73,7 @@ option{background:#08222a;color:#fff}
 .note{text-align:center;font-size:10px;color:#8fa3a8;margin-top:8px}
 footer{border-top:2px solid var(--c);background:#020c0e}
 .foot{display:flex;align-items:center;gap:8px;padding:12px 10px}
-.chibi{width:30%;border-radius:12px}
+.footBrand>img.chibi{display:block;width:min(100%,190px);height:auto;max-height:none;object-fit:contain;object-position:left center;border-radius:0}
 .foot ul{list-style:none;border-left:1px solid #ffffff55;border-right:1px solid #ffffff55;padding:0 8px;font-size:clamp(9px,2.6cqw,12px)}
 .foot li{display:flex;align-items:center;gap:6px;margin:4px 0;white-space:nowrap}
 .foot li img{width:20px;border-radius:50%}
