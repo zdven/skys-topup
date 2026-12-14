@@ -77,12 +77,12 @@
 <form id="pesan" class="card order" novalidate>
   <h2><svg><use href="#cart"/></svg><span>Pesanan Anda<small>Isi data dengan benar untuk proses topup yang lebih cepat!</small></span></h2>
   <div class="fields">
-    <label><svg><use href="#pad"/></svg><select name="game" required aria-label="Game"><option value="">Pilih Game</option><option>Mobile Legends</option></select></label>
+    <label><svg><use href="#pad"/></svg><span class="native-select-source"><select name="game" required aria-label="Game"><option value="">Pilih Game</option><option>Mobile Legends</option></select></span><button type="button" class="select-trigger" data-select="game" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Game</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
     <label><svg><use href="#id"/></svg><input name="uid" placeholder="User ID" inputmode="numeric" pattern="\d{4,15}" required aria-label="User ID"></label>
     <label><svg><use href="#user"/></svg><input name="usn" placeholder="Username" maxlength="40" required aria-label="Username"></label>
     <label><svg><use href="#srv"/></svg><input name="server" placeholder="Server ID" inputmode="numeric" pattern="\d{3,6}" required aria-label="Server ID"></label>
-    <label><svg><use href="#globe"/></svg><select name="region" required aria-label="Region"><option value="">Pilih Region</option><option value="MY">Malaysia (MY)</option><option value="ID">Indonesia (ID)</option></select></label>
-    <label><svg><use href="#gem"/></svg><select name="product" required aria-label="Produk"><option value="">Pilih Produk</option></select></label>
+    <label><svg><use href="#globe"/></svg><span class="native-select-source"><select name="region" required aria-label="Region"><option value="">Pilih Region</option><option value="MY">Malaysia (MY)</option><option value="ID">Indonesia (ID)</option></select></span><button type="button" class="select-trigger" data-select="region" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Region</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
+    <label><svg><use href="#gem"/></svg><span class="native-select-source"><select name="product" required aria-label="Produk"><option value="">Pilih Produk</option></select></span><button type="button" class="select-trigger" data-select="product" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Produk</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
     <label class="wide"><svg><use href="#tag"/></svg><input name="price" placeholder="Harga" readonly aria-label="Harga"></label>
   </div>
 

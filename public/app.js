@@ -11,6 +11,53 @@ const form = $('#pesan');
 const f = form.elements;
 const rm = (n) => 'RM' + n.toFixed(2);
 let proofFile = null, proofUrl = '', uploaded = '', shareText = '';
+let activePicker = null;
+const pickerLayer = document.createElement('div');
+pickerLayer.className = 'picker-layer';
+pickerLayer.innerHTML = '<button class="picker-backdrop" type="button" aria-label="Tutup pilihan"></button><section class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="picker-head"><h3 id="pickerTitle">Pilih</h3><button type="button" class="picker-x" aria-label="Tutup">×</button></div><div class="picker-options"></div></section>';
+document.body.appendChild(pickerLayer);
+const pickerOptions = pickerLayer.querySelector('.picker-options');
+function pickerLabel(name) {
+  const value = f[name].value;
+  if (!value) return ({game:'Pilih Game',region:'Pilih Region',product:'Pilih Produk'})[name];
+  if (name === 'product') return PRICES[f.region.value]?.[+value]?.[0] || 'Pilih Produk';
+  if (name === 'region') return value === 'MY' ? 'Malaysia (MY)' : 'Indonesia (ID)';
+  return value;
+}
+function syncPickerLabels() {
+  document.querySelectorAll('.select-trigger').forEach((button) => {
+    button.querySelector('span').textContent = pickerLabel(button.dataset.select);
+  });
+}
+function closePicker() {
+  pickerLayer.classList.remove('open');
+  document.querySelectorAll('.select-trigger').forEach((button) => button.setAttribute('aria-expanded','false'));
+  activePicker = null;
+}
+function openPicker(name) {
+  activePicker = name;
+  const select = f[name];
+  $('#pickerTitle').textContent = ({game:'Pilih Game',region:'Pilih Region',product:'Pilih Produk'})[name];
+  let choices = Array.from(select.options).filter(option => option.value !== '');
+  pickerOptions.innerHTML = choices.map(option => `<button type="button" class="picker-option${option.value === select.value ? ' selected' : ''}" data-value="${option.value}"><span>${option.textContent}</span><i></i></button>`).join('');
+  if (!choices.length) pickerOptions.innerHTML = '<p class="picker-empty">Pilih region terlebih dahulu.</p>';
+  pickerLayer.classList.add('open');
+  document.querySelector(`.select-trigger[data-select="${name}"]`).setAttribute('aria-expanded','true');
+}
+document.querySelectorAll('.select-trigger').forEach(button => button.addEventListener('click', () => openPicker(button.dataset.select)));
+pickerLayer.querySelector('.picker-backdrop').addEventListener('click', closePicker);
+pickerLayer.querySelector('.picker-x').addEventListener('click', closePicker);
+pickerOptions.addEventListener('click', event => {
+  const option = event.target.closest('.picker-option');
+  if (!option || !activePicker) return;
+  const name = activePicker;
+  f[name].value = option.dataset.value;
+  f[name].dispatchEvent(new Event('change', {bubbles:true}));
+  syncPickerLabels();
+  closePicker();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && activePicker) closePicker(); });
+
 
 $('#prices').innerHTML = Object.entries(PRICES).map(([region, items]) => `
   <section class="card list">
@@ -38,17 +85,20 @@ function showPrice() {
   document.querySelectorAll('.item').forEach((b) =>
     b.classList.toggle('on', !!item && b.dataset.r === f.region.value && b.dataset.i === f.product.value));
 }
-f.region.addEventListener('change', fillProducts);
-f.product.addEventListener('change', showPrice);
+f.region.addEventListener('change', () => { fillProducts(); syncPickerLabels(); });
+f.product.addEventListener('change', () => { showPrice(); syncPickerLabels(); });
+syncPickerLabels();
 
 $('#prices').addEventListener('click', (e) => {
   const b = e.target.closest('.item');
   if (!b) return;
   f.game.value = 'Mobile Legends';
+  syncPickerLabels();
   f.region.value = b.dataset.r;
   fillProducts();
   f.product.value = b.dataset.i;
   showPrice();
+  syncPickerLabels();
   form.scrollIntoView();
 });
 
