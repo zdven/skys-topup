@@ -2,13 +2,7 @@
 .app-page{display:none}
 .app-page.active{display:block;animation:pageIn .22s ease both}
 @keyframes pageIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.page-nav{position:fixed;z-index:50;left:50%;bottom:12px;transform:translateX(-50%);width:min(430px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;background:rgba(12,16,22,.96);border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 10px 35px #0008;backdrop-filter:blur(16px)}
-.page-nav-btn{border:0;background:transparent;color:#a9b0ba;border-radius:12px;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;cursor:pointer}
-.page-nav-btn span{font-size:20px;line-height:22px}
-.page-nav-btn small{font-size:10px;font-weight:600}
-.page-nav-btn.active{background:#b7f34a;color:#10150b}
-body{padding-bottom:82px}
+body{padding-bottom:0}
 .transaction-empty{padding:24px;text-align:center;margin:20px 0}
 .transaction-empty p{color:var(--muted,#9aa3ad)}
 .transaction-empty .buy{margin-top:14px}
-@media(min-width:760px){.page-nav{bottom:18px}}

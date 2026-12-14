@@ -49,7 +49,8 @@ $('#prices').addEventListener('click', (e) => {
   fillProducts();
   f.product.value = b.dataset.i;
   showPrice();
-  form.scrollIntoView();
+  showPage('pesan-page');
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 document.querySelectorAll('[data-tab]').forEach((btn) => btn.addEventListener('click', () => {
@@ -252,10 +253,15 @@ function showPage(id) {
 }
 pageButtons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
 document.querySelectorAll('[data-go-page]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.goPage)));
-document.querySelectorAll('a[href="#harga"], a[href="#pesan"]').forEach(link => {
+document.querySelectorAll('a[href="#harga"], a[href="#pesan"], a[href="#transaksi"]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
-    showPage(link.getAttribute('href') === '#pesan' ? 'pesan-page' : 'home');
-    if (link.getAttribute('href') === '#harga') $('#prices').scrollIntoView({behavior:'smooth'});
+    const target = link.getAttribute('href');
+    if (target === '#transaksi') showPage('transaksi');
+    else if (target === '#pesan') showPage('pesan-page');
+    else {
+      showPage('home');
+      $('#prices').scrollIntoView({behavior:'smooth'});
+    }
   });
 });
