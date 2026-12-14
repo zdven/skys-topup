@@ -37,3 +37,7 @@ body{padding-bottom:0}
 .buy{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
 .buy:active{transform:scale(.975);filter:brightness(1.08)}
 @media(min-width:600px){.picker-overlay{align-items:center;padding:20px}.picker-sheet{border-radius:24px}.picker-options{max-height:60vh}}
+
+#modal #mText{white-space:pre-line;text-align:left;font-size:13px;line-height:1.75;color:#c2ccd5;margin:12px 0 16px}
+#modal #mImg{display:block;width:100%;max-width:100%;max-height:42vh;object-fit:contain;object-position:center;margin:12px auto;padding:4px;border-radius:12px;background:#0a1016}
+#modal #mImg[hidden]{display:none!important}

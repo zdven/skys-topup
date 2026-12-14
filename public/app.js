@@ -140,7 +140,7 @@ $('#proof').addEventListener('change', async (e) => {
       proofFile = file;
     }
     proofUrl = URL.createObjectURL(proofFile);
-    $('#fileName').textContent = '✓ ' + file.name;
+    $('#fileName').textContent = file.name;
     $('.drop').classList.remove('bad');
     if (proofFile === file) {
       $('#error').textContent = 'Gambar dipakai dalam format asal kerana browser tidak dapat mengompresnya. Jika WhatsApp menolak file, cuba JPG atau PNG.';
@@ -172,7 +172,7 @@ $('#mCopy').addEventListener('click', async () => {
   if (!shareText) return;
   try {
     await navigator.clipboard.writeText(shareText);
-    $('#mCopy').textContent = '✓ Format pesanan disalin';
+    $('#mCopy').textContent = 'Format pesanan disalin';
   } catch {
     const area = document.createElement('textarea');
     area.value = shareText;
@@ -182,7 +182,7 @@ $('#mCopy').addEventListener('click', async () => {
     area.select();
     document.execCommand('copy');
     area.remove();
-    $('#mCopy').textContent = '✓ Format pesanan disalin';
+    $('#mCopy').textContent = 'Format pesanan disalin';
   }
 });
 
@@ -190,18 +190,17 @@ function message() {
   const item = selected();
   const clean = (s) => s.replace(/\s+/g, ' ').trim();
   return [
-    '*PESANAN TOPUP - SKYZO STORE*',
-    '━━━━━━━━━━━━━━━━━━',
-    `Nama Game : ${f.game.value}`,
-    `User ID : ${clean(f.uid.value)}`,
-    `Username : ${clean(f.usn.value)}`,
-    `Server : ${clean(f.server.value)}`,
-    `Region : ${f.region.value}`,
-    `Produk : ${item[0]}`,
-    `Harga : ${rm(item[1])}`,
-    '━━━━━━━━━━━━━━━━━━',
-    '*Bukti Transfer terlampir pada foto ini.*',
-    '_Mohon semak pesanan saya. Terima kasih!_'
+    'PESANAN SKYZO STORE',
+    `Game: ${f.game.value}`,
+    `User ID: ${clean(f.uid.value)}`,
+    `Username: ${clean(f.usn.value)}`,
+    `Server ID: ${clean(f.server.value)}`,
+    `Region: ${f.region.value}`,
+    `Produk: ${item[0]}`,
+    `Total pembayaran: ${rm(item[1])}`,
+    '',
+    'Saya sudah melakukan pembayaran. Bukti transfer akan saya lampirkan secara terpisah.',
+    'Mohon periksa pesanan saya. Terima kasih.'
   ].join('\n');
 }
 
@@ -227,8 +226,8 @@ form.addEventListener('submit', async (e) => {
   const wa = `https://wa.me/${WA}`;
   modal({
     title: 'Konfirmasi Pesanan',
-    text: '1. Tekan “Salin Format Pesanan”.\\n2. Buka WhatsApp Admin.\\n3. Tempel format pesanan sebagai caption/pesan.\\n4. Lampirkan foto bukti transfer secara manual, lalu kirim.',
-    image: true,
+    text: '1. Tekan Salin Format Pesanan.\n2. Buka WhatsApp Admin.\n3. Tempel teks pesanan ke kolom pesan.\n4. Lampirkan foto bukti transfer secara manual.\n5. Periksa kembali, lalu kirim.',
+    image: false,
     wa
   });
 });
