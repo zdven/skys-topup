@@ -1,8 +1,7 @@
-// Isi URL penuh untuk og:image (preview link) ketika build di Vercel.
-import { readFileSync, writeFileSync } from 'node:fs';
-const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
-if (host) {
-  const url = 'https://' + host.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const file = 'public/index.html';
-  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('__SITE_URL__', url));
-}
+import { existsSync, readFileSync } from 'node:fs';
+const html = 'public/index.html';
+if (!existsSync(html)) throw new Error('Build output missing public/index.html');
+const source = readFileSync(html, 'utf8');
+if (source.includes('__SITE_URL__')) throw new Error('Unresolved Open Graph URL placeholder');
+if (!source.includes('https://skys.topup.zdv.web.id/img/og.jpg')) throw new Error('Custom-domain Open Graph image URL missing');
+console.log('Skyzo Store metadata verified for https://skys.topup.zdv.web.id/');
