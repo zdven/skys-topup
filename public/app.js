@@ -29,12 +29,14 @@ function fillProducts() {
   f.product.innerHTML = '<option value="">Pilih Produk</option>' +
     list.map(([name], i) => `<option value="${i}">${name}</option>`).join('');
   showPrice();
+  updatePickerLabels();
 }
 function selected() { return f.product.value === '' ? null : PRICES[f.region.value][+f.product.value]; }
 function showPrice() {
   const item = selected();
   f.price.value = item ? rm(item[1]) : '';
   $('#total').textContent = item ? rm(item[1]) : '';
+  updatePickerLabels();
   document.querySelectorAll('.item').forEach((b) =>
     b.classList.toggle('on', !!item && b.dataset.r === f.region.value && b.dataset.i === f.product.value));
 }
@@ -151,32 +153,36 @@ $('#proof').addEventListener('change', async (e) => {
   $('#buy').disabled = false;
 });
 
-function canShareProof() {
-  return !!(proofFile && window.isSecureContext && navigator.share && navigator.canShare && navigator.canShare({ files: [proofFile] }));
-}
 
-function modal({ title, text = '', image = false, wa = '', share = false }) {
+function modal({ title, text = '', image = false, wa = '' }) {
   $('#mTitle').textContent = title;
   $('#mText').textContent = text;
   $('#mImg').hidden = !image;
   if (image) $('#mImg').src = proofUrl;
   $('#mWa').hidden = !wa;
   if (wa) $('#mWa').href = wa;
-  $('#mShare').hidden = !(share && canShareProof());
+  $('#mCopy').hidden = !shareText;
   if (!$('#modal').open) $('#modal').showModal();
 }
 $('#mClose').addEventListener('click', () => $('#modal').close());
 $('#viewProof').addEventListener('click', () =>
   proofFile ? modal({ title: 'Bukti Transfer', image: true }) : $('#proof').click());
 
-// Share sheet Android mengirim foto beserta caption; wa.me sendiri hanya mendukung teks.
-$('#mShare').addEventListener('click', async () => {
-  if (!canShareProof()) return;
+$('#mCopy').addEventListener('click', async () => {
+  if (!shareText) return;
   try {
-    await navigator.share({ files: [proofFile], title: 'Pesanan Skyzo Store', text: shareText });
-    $('#modal').close();
-  } catch (error) {
-    if (error?.name !== 'AbortError') $('#mText').textContent = 'Gagal membuka menu berbagi. Coba gunakan Chrome melalui localhost atau website HTTPS.';
+    await navigator.clipboard.writeText(shareText);
+    $('#mCopy').textContent = '✓ Format pesanan disalin';
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = shareText;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    $('#mCopy').textContent = '✓ Format pesanan disalin';
   }
 });
 
@@ -218,24 +224,13 @@ form.addEventListener('submit', async (e) => {
   }
   $('#error').textContent = '';
   shareText = message();
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(shareText)}`;
-  if (canShareProof()) {
-    modal({
-      title: 'Pesanan siap dikirim',
-      text: 'Tekan “Kirim Foto + Caption”, pilih WhatsApp, lalu pilih chat admin. Foto bukti dan format pesanan akan ikut bersama.',
-      image: true,
-      wa,
-      share: true
-    });
-  } else {
-    modal({
-      title: 'Pesanan siap dikirim',
-      text: 'Browser atau perangkat ini belum mendukung berbagi foto langsung. Tekan Buka WhatsApp Admin untuk mengirim format pesanan, lalu lampirkan foto bukti secara manual di chat.',
-      image: true,
-      wa,
-      share: false
-    });
-  }
+  const wa = `https://wa.me/${WA}`;
+  modal({
+    title: 'Konfirmasi Pesanan',
+    text: '1. Tekan “Salin Format Pesanan”.\\n2. Buka WhatsApp Admin.\\n3. Tempel format pesanan sebagai caption/pesan.\\n4. Lampirkan foto bukti transfer secara manual, lalu kirim.',
+    image: true,
+    wa
+  });
 });
 
 $('#year').textContent = new Date().getFullYear();
@@ -265,3 +260,48 @@ document.querySelectorAll('a[href="#harga"], a[href="#pesan"], a[href="#transaks
     }
   });
 });
+
+
+const pickerOverlay = $('#pickerOverlay');
+const pickerOptions = $('#pickerOptions');
+const pickerTitle = $('#pickerTitle');
+let activePicker = null;
+const pickerLabels = { game: 'Pilih Game', region: 'Pilih Region', product: 'Pilih Produk' };
+function openPicker(name) {
+  const select = f[name];
+  activePicker = name;
+  pickerTitle.textContent = pickerLabels[name];
+  pickerOptions.innerHTML = [...select.options].filter(option => option.value !== '').map(option =>
+    `<button type="button" class="picker-option${option.value === select.value ? ' selected' : ''}" data-value="${option.value}"><span>${option.textContent}</span><i>${option.value === select.value ? '✓' : ''}</i></button>`
+  ).join('');
+  pickerOverlay.hidden = false;
+  requestAnimationFrame(() => pickerOverlay.classList.add('visible'));
+}
+function closePicker() {
+  pickerOverlay.classList.remove('visible');
+  setTimeout(() => { pickerOverlay.hidden = true; }, 180);
+  activePicker = null;
+}
+document.querySelectorAll('.custom-select-trigger').forEach(button => {
+  button.addEventListener('click', () => openPicker(button.dataset.picker));
+});
+pickerOptions.addEventListener('click', event => {
+  const option = event.target.closest('.picker-option');
+  if (!option || !activePicker) return;
+  const select = f[activePicker];
+  select.value = option.dataset.value;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  updatePickerLabels();
+  closePicker();
+});
+$('#pickerClose').addEventListener('click', closePicker);
+pickerOverlay.addEventListener('click', event => { if (event.target === pickerOverlay) closePicker(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && !pickerOverlay.hidden) closePicker(); });
+function updatePickerLabels() {
+  document.querySelectorAll('.custom-select-trigger').forEach(button => {
+    const select = f[button.dataset.picker];
+    const option = select.options[select.selectedIndex];
+    button.querySelector('.custom-select-value').textContent = option && option.value ? option.textContent : pickerLabels[button.dataset.picker];
+  });
+}
+updatePickerLabels();

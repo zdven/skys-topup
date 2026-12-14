@@ -80,12 +80,12 @@
 <form id="pesan" class="card order" novalidate>
   <h2><svg><use href="#cart"/></svg><span>Pesanan Anda<small>Isi data dengan benar untuk proses topup yang lebih cepat!</small></span></h2>
   <div class="fields">
-    <label><svg><use href="#pad"/></svg><select name="game" required aria-label="Game"><option value="">Pilih Game</option><option>Mobile Legends</option></select></label>
+    <label><svg><use href="#pad"/></svg><select class="native-value" name="game" required aria-label="Game"><option value="">Pilih Game</option><option>Mobile Legends</option></select><button type="button" class="custom-select-trigger" data-picker="game" aria-label="Pilih Game"><span class="custom-select-value">Pilih Game</span><span class="custom-select-chevron">⌄</span></button></label>
     <label><svg><use href="#id"/></svg><input name="uid" placeholder="User ID" inputmode="numeric" pattern="\d{4,15}" required aria-label="User ID"></label>
     <label><svg><use href="#user"/></svg><input name="usn" placeholder="Username" maxlength="40" required aria-label="Username"></label>
     <label><svg><use href="#srv"/></svg><input name="server" placeholder="Server ID" inputmode="numeric" pattern="\d{3,6}" required aria-label="Server ID"></label>
-    <label><svg><use href="#globe"/></svg><select name="region" required aria-label="Region"><option value="">Pilih Region</option><option value="MY">Malaysia (MY)</option><option value="ID">Indonesia (ID)</option></select></label>
-    <label><svg><use href="#gem"/></svg><select name="product" required aria-label="Produk"><option value="">Pilih Produk</option></select></label>
+    <label><svg><use href="#globe"/></svg><select class="native-value" name="region" required aria-label="Region"><option value="">Pilih Region</option><option value="MY">Malaysia (MY)</option><option value="ID">Indonesia (ID)</option></select><button type="button" class="custom-select-trigger" data-picker="region" aria-label="Pilih Region"><span class="custom-select-value">Pilih Region</span><span class="custom-select-chevron">⌄</span></button></label>
+    <label><svg><use href="#gem"/></svg><select class="native-value" name="product" required aria-label="Produk"><option value="">Pilih Produk</option></select><button type="button" class="custom-select-trigger" data-picker="product" aria-label="Pilih Produk"><span class="custom-select-value">Pilih Produk</span><span class="custom-select-chevron">⌄</span></button></label>
     <label class="wide"><svg><use href="#tag"/></svg><input name="price" placeholder="Harga" readonly aria-label="Harga"></label>
   </div>
 
@@ -131,10 +131,16 @@
   <h3 id="mTitle"></h3>
   <p id="mText"></p>
   <img id="mImg" alt="Bukti transfer" hidden>
-  <button type="button" id="mShare" class="buy" hidden>Kirim Foto + Caption</button>
-  <a id="mWa" class="ghost" target="_blank" rel="noopener" hidden>Buka WhatsApp Admin (teks saja)</a>
+  <button type="button" id="mCopy" class="buy">Salin Format Pesanan</button>
+  <a id="mWa" class="ghost" target="_blank" rel="noopener" hidden>Buka WhatsApp Admin</a>
   <button type="button" id="mClose" class="close">Tutup</button>
 </dialog>
+<div class="picker-overlay" id="pickerOverlay" hidden>
+  <div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="picker-head"><h3 id="pickerTitle">Pilih</h3><button type="button" id="pickerClose" aria-label="Tutup">×</button></div>
+    <div class="picker-options" id="pickerOptions"></div>
+  </div>
+</div>
 <script src="/app.js"></script>
 </body>
 </html>
