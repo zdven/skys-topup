@@ -42,66 +42,58 @@
 
 <div class="app">
 <header class="top">
-  <button id="menuBtn" class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  <a href="#"><img src="/img/brand.png" alt="Skyzo Store" class="brand"></a>
+  <a href="#home" class="brandLink" aria-label="Skyzo Store"><img src="/img/brand.png" alt="Skyzo Store" class="brand"></a>
   <a class="chat" href="https://wa.me/60138234901" target="_blank" rel="noopener"><img src="/img/wa.png" alt="">Chat Admin</a>
 </header>
-<nav id="menu" hidden>
-  <a href="#harga">Harga Diamond</a><a href="#pesan">Buat Pesanan</a>
-  <a href="https://whatsapp.com/channel/0029Vb6oiNJ3gvWZ5k8bMZ1t" target="_blank" rel="noopener">Channel WhatsApp</a>
-  <a href="https://www.tiktok.com/@skyzostoremy" target="_blank" rel="noopener">TikTok @skyzostoremy</a>
-</nav>
 
-<main>
-<img class="hero" src="/img/hero.jpg" width="1706" height="780" alt="Skyzo Store Topup - Lebih Cepat, Lebih Murah, Lebih Aman">
+<main id="pageRoot">
+  <section class="page active" id="page-home" data-page="home">
+    <img class="hero" src="/img/hero.jpg" width="1706" height="780" alt="Skyzo Store Topup - Lebih Cepat, Lebih Murah, Lebih Aman">
+    <div class="homeIntro">
+      <span class="eyebrow">SKYZO STORE</span>
+      <h1>Top up game jadi<br><span>lebih mudah.</span></h1>
+      <p>Pilih produk favoritmu, isi data, lalu selesaikan pesanan dalam beberapa langkah.</p>
+      <button class="buy" type="button" data-go-order><svg><use href="#bolt"/></svg>Mulai Pesan</button>
+    </div>
+    <ul class="perks">
+      <li><svg><use href="#bolt"/></svg><span>Proses<br>Super Cepat</span></li>
+      <li><svg><use href="#shield"/></svg><span>Aman &amp;<br>Terpercaya</span></li>
+      <li><svg><use href="#tag"/></svg><span>Harga<br>Terbaik</span></li>
+      <li><svg><use href="#cs"/></svg><span>CS Ramah<br>24 Jam</span></li>
+    </ul>
+    <section class="homeSection">
+      <div class="sectionHeading"><div><span class="eyebrow">PILIHAN FAVORIT</span><h2>Mobile Legends</h2></div><button class="textButton" type="button" data-go-order>Lihat semua <span>→</span></button></div>
+      <div class="prices" id="prices"></div>
+    </section>
+    <section class="homeSupport card">
+      <img src="/img/ml.png" alt="Mobile Legends">
+      <div><b>Butuh bantuan?</b><p>Admin Skyzo Store siap bantu pesananmu.</p><a href="https://wa.me/60138234901" target="_blank" rel="noopener">Chat admin WhatsApp →</a></div>
+    </section>
+  </section>
 
-<ul class="perks">
-  <li><svg><use href="#bolt"/></svg><span>Proses<br>Super Cepat</span></li>
-  <li><svg><use href="#shield"/></svg><span>100%<br>Aman &amp; Terpercaya</span></li>
-  <li><svg><use href="#tag"/></svg><span>Harga<br>Terbaik</span></li>
-  <li><svg><use href="#cs"/></svg><span>CS Ramah<br>24 Jam</span></li>
-</ul>
+  <section class="page" id="page-order" data-page="order">
+    <div class="pageTitle"><span class="eyebrow">ORDER / TOP UP</span><h1>Buat Pesanan</h1><p>Ikuti langkah berikut untuk menyelesaikan top up.</p></div>
+    <div class="wizard card">
+      <div class="wizardTop"><div><span id="stepCount">LANGKAH 1 DARI 6</span><h2 id="stepTitle">Pilih game</h2></div><span class="stepBadge" id="stepBadge">01</span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="stepContent" id="stepContent"></div>
+      <p id="error" role="alert"></p>
+      <div class="wizardActions"><button type="button" class="backButton" id="stepBack" hidden>← Kembali</button><button type="button" class="buy" id="stepNext">Lanjutkan →</button></div>
+    </div>
+    <p class="secureNote"><svg><use href="#shield"/></svg>Data pesanan digunakan untuk memproses top up kamu.</p>
+  </section>
 
-<div class="tabs" id="harga">
-  <button class="on" data-tab="ml"><svg><use href="#crown"/></svg>Mobile Legends</button>
-  <button data-tab="game"><svg><use href="#pad"/></svg>Game Lainnya</button>
-  <button data-tab="digital"><svg><use href="#grid"/></svg>Produk Digital</button>
-</div>
-
-<div class="prices" id="prices"></div>
-<div class="soon" id="soon" hidden>
-  <p id="soonText"></p>
-  <a class="chat" href="https://wa.me/60138234901" target="_blank" rel="noopener"><img src="/img/wa.png" alt="">Tanya Admin</a>
-</div>
-
-<form id="pesan" class="card order" novalidate>
-  <h2><svg><use href="#cart"/></svg><span>Pesanan Anda<small>Isi data dengan benar untuk proses topup yang lebih cepat!</small></span></h2>
-  <div class="fields">
-    <label><svg><use href="#pad"/></svg><span class="native-select-source"><select name="game" required aria-label="Game"><option value="">Pilih Game</option><option>Mobile Legends</option></select></span><button type="button" class="select-trigger" data-select="game" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Game</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
-    <label><svg><use href="#id"/></svg><input name="uid" placeholder="User ID" inputmode="numeric" pattern="\d{4,15}" required aria-label="User ID"></label>
-    <label><svg><use href="#user"/></svg><input name="usn" placeholder="Username" maxlength="40" required aria-label="Username"></label>
-    <label><svg><use href="#srv"/></svg><input name="server" placeholder="Server ID" inputmode="numeric" pattern="\d{3,6}" required aria-label="Server ID"></label>
-    <label><svg><use href="#globe"/></svg><span class="native-select-source"><select name="region" required aria-label="Region"><option value="">Pilih Region</option><option value="MY">Malaysia (MY)</option><option value="ID">Indonesia (ID)</option></select></span><button type="button" class="select-trigger" data-select="region" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Region</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
-    <label><svg><use href="#gem"/></svg><span class="native-select-source"><select name="product" required aria-label="Produk"><option value="">Pilih Produk</option></select></span><button type="button" class="select-trigger" data-select="product" aria-haspopup="dialog" aria-expanded="false"><span>Pilih Produk</span><svg class="select-chevron"><use href="#chev"/></svg></button></label>
-    <label class="wide"><svg><use href="#tag"/></svg><input name="price" placeholder="Harga" readonly aria-label="Harga"></label>
-  </div>
-
-  <div class="pay">
-    <b>Scan &amp; Bayar <em id="total"></em></b>
-    <img src="/img/qr.png" alt="QR pembayaran SkyzoStoreMy">
-    <span>SkyzoStoreMy</span>
-    <a href="/img/qr.png" download="QR-SkyzoStore.png">Simpan QR</a>
-  </div>
-
-  <div class="proofRow">
-    <label class="drop"><svg><use href="#up"/></svg><span><b id="fileName">Upload Bukti Transfer</b><small>JPG, PNG, WebP · ukuran dikompres otomatis</small></span><input type="file" id="proof" accept="image/*"></label>
-    <button type="button" id="viewProof" class="ghost"><svg><use href="#pic"/></svg>Bukti TF</button>
-  </div>
-  <p id="error" role="alert"></p>
-  <button class="buy" id="buy"><svg><use href="#send"/></svg><span>Buy Sekarang</span> »</button>
-  <p class="note">Bukti transfer diupload supaya admin bisa semak pesanan anda.</p>
-</form>
+  <section class="page" id="page-transactions" data-page="transactions">
+    <div class="pageTitle"><span class="eyebrow">RIWAYAT</span><h1>Transaksi</h1><p>Pesanan yang pernah kamu siapkan di perangkat ini.</p></div>
+    <div id="transactionList" class="transactionList"></div>
+  </section>
 </main>
+
+<nav class="bottomNav" aria-label="Navigasi utama">
+  <button type="button" class="navItem active" data-nav="home"><svg><use href="#grid"/></svg><span>Home</span></button>
+  <button type="button" class="navItem" data-nav="order"><svg><use href="#cart"/></svg><span>Pesan</span></button>
+  <button type="button" class="navItem" data-nav="transactions"><svg><use href="#id"/></svg><span>Transaksi</span></button>
+</nav>
 
 <footer>
   <div class="foot">

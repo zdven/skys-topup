@@ -1,22 +1,39 @@
 # Skyzo Store
 
-## Jalankan lokal di Termux
-1. Ekstrak ZIP ke folder `~/skyzo-store`.
-2. Jalankan `npx --yes http-server public -p 3000 -a 0.0.0.0`.
-3. Di HP yang sama, buka `http://localhost:3000` (bukan alamat IP LAN) agar fitur berbagi Android tersedia.
+Website top-up Skyzo Store dengan halaman Home, Pesan, dan Transaksi serta checkout bertahap.
 
-## Kirim pesanan melalui WhatsApp
-- Pilih bukti transfer. Gambar dicuba untuk dikompres pada perangkat; jika format tidak dapat diproses browser, file asal tetap digunakan untuk percubaan share. Tiada had 10MB buatan website.
-- Tekan Buy Sekarang, lalu `Kirim Foto + Caption`, pilih WhatsApp, kemudian pilih chat admin. Foto dan format pesanan dibagikan bersama melalui menu berbagi Android jika browser dan WhatsApp mendukung jenis file tersebut.
-- Tombol `Buka WhatsApp Admin (teks saja)` hanya membuka chat dengan teks. Link `wa.me` tidak dapat melampirkan foto.
-- Untuk akses dari perangkat lain, gunakan website HTTPS. Web Share API tidak tersedia pada alamat IP lokal melalui HTTP biasa.
-- Ukuran tidak bisa benar-benar tanpa batas: memori perangkat, kemampuan browser membaca format gambar, dan batas WhatsApp tetap berlaku.
+## Jalankan di Termux
+
+```bash
+pkg install nodejs-lts -y
+npx --yes http-server public -p 3000 -a 0.0.0.0
+```
+
+Buka `http://localhost:3000` pada browser di perangkat yang sama.
+
+## Fitur
+
+- Navigasi halaman Home, Pesan, dan Transaksi melalui bottom navigation.
+- Alur pemesanan bertahap: game, region, data akun, produk, pembayaran, dan konfirmasi.
+- Harga produk mengikuti region dan pilihan produk.
+- Bukti transfer dikompres di perangkat dan dapat dibagikan bersama caption melalui Android Sharesheet pada browser HTTPS/localhost yang mendukung Web Share API.
+- Riwayat transaksi disimpan di localStorage browser pada perangkat pengguna. Ini bukan database bersama dan tidak tersinkron ke admin.
+- QR yang tersedia di aset project ini adalah QR SkyzoStoreMy untuk Malaysia. Untuk region Indonesia, pengguna diarahkan menghubungi admin karena QR Indonesia belum tersedia dalam aset project.
 
 ## Deploy ke Vercel
-1. Upload isi folder project ke repository GitHub.
-2. Import repository di Vercel dan deploy sebagai project static/Other.
-3. Tidak perlu konfigurasi Blob untuk mengirim foto melalui WhatsApp; foto dibagikan langsung dari perangkat.
 
-## Edit
-- Harga dan nomor WhatsApp: bagian atas `public/app.js`.
-- QR pembayaran: `public/img/qr.png`.
+1. Push isi project ke GitHub.
+2. Import repository ke Vercel.
+3. Framework preset: Other.
+4. Build command: `npm run build`.
+5. Output directory: `public`.
+6. Deploy.
+
+## Pengaturan
+
+- Nomor WhatsApp admin: konstanta `WA` di `public/app.js`.
+- Harga produk: objek `PRICES` di `public/app.js`.
+- QR pembayaran Malaysia: `public/img/qr.png`.
+- Logo, banner, dan gambar lain: folder `public/img/`.
+
+Catatan: konfirmasi pesanan dikirim ke WhatsApp admin. Website statis ini tidak memverifikasi pembayaran otomatis dan tidak menyimpan transaksi ke server.
