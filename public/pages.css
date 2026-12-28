@@ -130,3 +130,4 @@ body{padding-bottom:0}
 .services.in li:nth-child(9){animation-delay:495ms}
 .services.in li:nth-child(10){animation-delay:550ms}
 .services.in li:nth-child(11){animation-delay:605ms}
+.fields label[hidden]{display:none!important}

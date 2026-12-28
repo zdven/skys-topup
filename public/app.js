@@ -1,6 +1,6 @@
 // ====== EDIT HARGA / NOMOR DI SINI ======
 const WA = '60138234901';
-const GAMES = { ml: 'Mobile Legends', ff: 'Free Fire' };
+const GAMES = { ml: 'Mobile Legends', ff: 'Free Fire', rbx: 'Roblox' };
 const PRICES = {
   ml: {
     MY: [['42 DM',3.10],['70 DM',5.20],['140 DM',10.10],['284 DM',20.50],['355 DM',23.23],['429 DM',28.00],['716 DM',49.35],['Weekly Diamond Pass',10.10,1],['Twilight Pass',49.56,1]],
@@ -9,6 +9,9 @@ const PRICES = {
   ff: {
     MY: [['100 DM',4.50],['310 DM',12.00],['520 DM',19.50],['1060 DM',37.50],['2180 DM',75.50],['5600 DM',190.00],['Weekly Lite',3.00,1],['Weekly Membership',7.10,1],['Monthly Membership',33.10,1]],
     ID: [['50 DM',3.00],['70 DM',5.00],['140 DM',6.00],['355 DM',11.50],['720 DM',23.00],['1450 DM',42.00],['2180 DM',63.00],['3640 DM',105.00]],
+  },
+  rbx: {
+    ALL: [['100 Robux',3.80],['200 Robux',7.60],['300 Robux',10.60],['400 Robux',15.00],['500 Robux',18.80],['600 Robux',23.50],['700 Robux',26.50],['800 Robux',28.60],['900 Robux',30.00],['1000 Robux',35.00]],
   },
 };
 // =========================================
@@ -46,7 +49,7 @@ function showPrice() {
     b.classList.toggle('on', !!item && b.dataset.g === gameKey() && b.dataset.r === f.region.value && b.dataset.i === f.product.value));
 }
 function onGame() {
-  const k = gameKey(), ml = k === 'ml', mm = k === 'mid';
+  const k = gameKey(), ml = k === 'ml', mm = k === 'rbx';
   f.server.closest('label').hidden = !ml;
   f.server.required = ml;
   f.uid.closest('label').hidden = mm;
@@ -214,10 +217,10 @@ function message() {
   return [
     'PESANAN SKYZO STORE',
     `Game: ${f.game.value}`,
-    ...(gameKey() === 'mid' ? [] : [`User ID: ${clean(f.uid.value)}`]),
+    ...(gameKey() === 'rbx' ? [] : [`User ID: ${clean(f.uid.value)}`]),
     `Username: ${clean(f.usn.value)}`,
     ...(gameKey() === 'ml' ? [`Server ID: ${clean(f.server.value)}`] : []),
-    ...(gameKey() === 'mid' ? [] : [`Region: ${f.region.value}`]),
+    ...(gameKey() === 'rbx' ? [] : [`Region: ${f.region.value}`]),
     `Produk: ${item[0]}`,
     `Total pembayaran: ${rm(item[1])}`,
     '',
@@ -231,7 +234,7 @@ form.addEventListener('input', (e) => e.target.closest('label')?.classList.remov
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   let first = null;
-  ['game', ...(gameKey() === 'mid' ? [] : ['uid']), 'usn', ...(gameKey() === 'ml' ? ['server'] : []), ...(gameKey() === 'mid' ? [] : ['region']), 'product'].forEach((n) => {
+  ['game', ...(gameKey() === 'rbx' ? [] : ['uid']), 'usn', ...(gameKey() === 'ml' ? ['server'] : []), ...(gameKey() === 'rbx' ? [] : ['region']), 'product'].forEach((n) => {
     const el = f[n];
     const bad = !el.value.trim() || !el.checkValidity();
     el.closest('label').classList.toggle('bad', bad);
